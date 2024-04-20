@@ -42,6 +42,7 @@ func main() {
 	for _, s := range lines {
 		fmt.Println(s)
 	}
+
 	// quadAarray := quadchecker.QuadA(len(lines[0]), len(lines))
 	quadAarray := quadchecker.QuadA(len(lines[0]), len(lines))
 	// quadCarray := quadchecker.QuadC(len(lines[0]), len(lines))
