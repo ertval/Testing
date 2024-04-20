@@ -5,7 +5,6 @@ import (
 	"fmt"
 	"os"
 	"os/exec"
-
 	"quadchecker"
 )
 
@@ -13,34 +12,11 @@ import (
 
 func main() {
 
-	filename := "quada"
-	buildpath := "../quadAmain/quada.go"
-
-	// Check if the file exists
-	_, err := os.Stat(filename)
-	if err == nil {
-		fmt.Printf("File '%s' exists in the folder.\n", filename)
-
-	} else if os.IsNotExist(err) {
-		fmt.Printf("File '%s' does not exist in the folder.\n", filename)
-		cmd := exec.Command("go", "build", "-o", filename, buildpath)
-		output, err := cmd.CombinedOutput()
-		if err != nil {
-			fmt.Println("Error:", err)
-			return
-		}
-		fmt.Println(string(output))
-	} else {
-		fmt.Println("Error:", err)
-	}
+	checkForExecutables()
 
 	arg := os.Args[1:]
 
-	// println(len(arg))
-
-	if len(arg) < 1 {
-		return
-	}
+	println(len(arg))
 
 	scanner := bufio.NewScanner(os.Stdin)
 
@@ -73,6 +49,7 @@ func main() {
 	// }
 
 	// validate(lines)
+
 	flag := true
 	for i, s := range lines {
 		if s != quadAarray[i] {
@@ -81,6 +58,37 @@ func main() {
 	}
 	if flag {
 		fmt.Println("[QuadA]")
+	}
+}
+
+func checkForExecutables() {
+
+	filenames := []string{"filenameA", "filenameB", "filenameC", "filenameD", "filenameE"}
+	buildPaths := []string{"../quadAmain/quada.go", "../quadBmain/quadb.go", "../quadCmain/quadc.go", "../quadDmain/quadd.go", "../quadEmain/quade.go"}
+
+	creatbin(filenames, buildPaths)
+}
+
+func creatbin(filenames []string, paths []string) {
+
+	for i := 0; i < len(filenames); i++ {
+		// Check if the file exists
+		_, err := os.Stat(filenames[i])
+		if err == nil {
+			fmt.Printf("File '%s' exists in the folder.\n", filenames[i])
+
+		} else if os.IsNotExist(err) {
+			fmt.Printf("File '%s' does not exist in the folder.\n", filenames[i])
+			cmd := exec.Command("go", "build", "-o", filenames[i], paths[i])
+			_, err := cmd.CombinedOutput()
+			if err != nil {
+				fmt.Println("Error:", err)
+				return
+			}
+			fmt.Println("file created ", filenames[i])
+		} else {
+			fmt.Println("Error:", err)
+		}
 	}
 }
 
