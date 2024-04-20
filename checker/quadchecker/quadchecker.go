@@ -37,6 +37,10 @@ func main() {
 
 	println(len(arg))
 
+	if len(arg) < 1 {
+		return
+	}
+	
 	scanner := bufio.NewScanner(os.Stdin)
 
 	var lines []string
