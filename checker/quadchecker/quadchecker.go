@@ -6,17 +6,16 @@ import (
 	"os"
 	"os/exec"
 	"quadchecker"
+	"strconv"
 )
 
 // "golang.org/x/text/width"
 
 func main() {
 
-	checkForExecutables()
+	//arg := os.Args[1:]
 
-	arg := os.Args[1:]
-
-	println(len(arg))
+	//println(len(arg))
 
 	scanner := bufio.NewScanner(os.Stdin)
 
@@ -36,6 +35,11 @@ func main() {
 		fmt.Fprintln(os.Stderr, "Error reading standard input:", err)
 	}
 
+	checkForExecutables()
+
+	println("ok")
+
+	//println(len(lines))
 	if len(lines) < 1 {
 		return
 	}
@@ -44,7 +48,6 @@ func main() {
 	}
 
 	// quadAarray := quadchecker.QuadA(len(lines[0]), len(lines))
-	quadAarray := quadchecker.QuadA(len(lines[0]), len(lines))
 	// quadCarray := quadchecker.QuadC(len(lines[0]), len(lines))
 	// quadDarray := quadchecker.QuadD(len(lines[0]), len(lines))
 	// quadEarray := quadchecker.QuadE(len(lines[0]), len(lines))
@@ -52,17 +55,68 @@ func main() {
 	// 	fmt.Println(str)
 	// }
 
-	// validate(lines)
+	quadMatches := check(lines)
+
+	for _, match := range quadMatches {
+		print(match)
+		print(" | ")
+
+	}
+}
+
+// return matching quads
+func check(lines []string) []string {
+
+	var quads []string
+
+	quads = append(quads, checkQuadA(lines))
+	quads = append(quads, checkQuadB(lines))
+	//quads = append(quads,checkQuadC(lines))
+	//quads = append(quads,checkQuadD(lines))
+	//quads = append(quads,checkQuadE(lines))
+
+	return quads
+}
+
+func checkQuadB(lines []string) string {
+
+	resp := ""
+	quadBarray := quadchecker.QuadB(len(lines[0]), len(lines))
 
 	flag := true
+
+	for i, s := range lines {
+		if s != quadBarray[i] {
+			flag = false
+		}
+	}
+
+	if flag {
+		resp = "[QuadB] [" + strconv.Itoa(len(lines[0])) + "] [" + strconv.Itoa(len(lines)) + "]"
+		return resp
+	}
+
+	return ""
+}
+
+func checkQuadA(lines []string) string {
+	resp := ""
+	quadAarray := quadchecker.QuadA(len(lines[0]), len(lines))
+
+	flag := true
+
 	for i, s := range lines {
 		if s != quadAarray[i] {
 			flag = false
 		}
 	}
+
 	if flag {
-		fmt.Println("[QuadA]")
+		resp = "[QuadA] [" + strconv.Itoa(len(lines[0])) + "] [" + strconv.Itoa(len(lines)) + "]"
+		return resp
 	}
+
+	return ""
 }
 
 func checkForExecutables() {
@@ -76,6 +130,9 @@ func checkForExecutables() {
 func creatbin(filenames []string, paths []string) {
 
 	for i := 0; i < len(filenames); i++ {
+		if i > 0 {
+			continue
+		}
 		// Check if the file exists
 		_, err := os.Stat(filenames[i])
 		if err == nil {
@@ -90,6 +147,7 @@ func creatbin(filenames []string, paths []string) {
 				return
 			}
 			fmt.Println("file created ", filenames[i])
+			fmt.Println("please run again the last command ")
 		} else {
 			fmt.Println("Error:", err)
 		}
