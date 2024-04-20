@@ -36,6 +36,9 @@ func main() {
 		fmt.Fprintln(os.Stderr, "Error reading standard input:", err)
 	}
 
+	if len(lines) < 1 {
+		return
+	}
 	for _, s := range lines {
 		fmt.Println(s)
 	}
@@ -63,7 +66,7 @@ func main() {
 
 func checkForExecutables() {
 
-	filenames := []string{"filenameA", "filenameB", "filenameC", "filenameD", "filenameE"}
+	filenames := []string{"quada", "quadb", "quadc", "quadd", "quade"}
 	buildPaths := []string{"../quadAmain/quada.go", "../quadBmain/quadb.go", "../quadCmain/quadc.go", "../quadDmain/quadd.go", "../quadEmain/quade.go"}
 
 	creatbin(filenames, buildPaths)
