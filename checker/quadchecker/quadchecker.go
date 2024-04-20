@@ -14,7 +14,7 @@ import (
 func main() {
 
 	filename := "quada"
-	buildpath := "../quada.go"
+	buildpath := "../quadAmain/quada.go"
 
 	// Check if the file exists
 	_, err := os.Stat(filename)
@@ -59,7 +59,7 @@ func main() {
 		fmt.Println(s)
 	}
 	// quadAarray := quadchecker.QuadA(len(lines[0]), len(lines))
-	quadBarray := quadchecker.QuadB(len(lines[0]), len(lines))
+	quadAarray := quadchecker.QuadA(len(lines[0]), len(lines))
 	// quadCarray := quadchecker.QuadC(len(lines[0]), len(lines))
 	// quadDarray := quadchecker.QuadD(len(lines[0]), len(lines))
 	// quadEarray := quadchecker.QuadE(len(lines[0]), len(lines))
@@ -70,12 +70,12 @@ func main() {
 	// validate(lines)
 	flag := true
 	for i, s := range lines {
-		if s != quadBarray[i] {
+		if s != quadAarray[i] {
 			flag = false
 		}
 	}
 	if flag {
-		fmt.Println("[QuadB]")
+		fmt.Println("[QuadA]")
 	}
 }
 
