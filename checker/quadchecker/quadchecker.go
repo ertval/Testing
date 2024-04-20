@@ -17,7 +17,7 @@ func main() {
 	buildpath := ""
 
 	// Check if the file exists
-	_, err = os.Stat(filename)
+	_, err := os.Stat(filename)
 	if err == nil {
 		fmt.Printf("File '%s' exists in the folder.\n", filename)
 		cmd := exec.Command("go", "build", "-o", filename, buildpath)
@@ -26,6 +26,7 @@ func main() {
 			fmt.Println("Error:", err)
 			return
 		}
+		fmt.Println(string(output))
 	} else if os.IsNotExist(err) {
 		fmt.Printf("File '%s' does not exist in the folder.\n", filename)
 	} else {
