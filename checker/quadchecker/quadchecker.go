@@ -12,6 +12,16 @@ import (
 
 func main() {
 
+	// Check if the file exists
+	_, err = os.Stat(filePath)
+	if err == nil {
+		fmt.Printf("File '%s' exists in the folder.\n", filename)
+	} else if os.IsNotExist(err) {
+		fmt.Printf("File '%s' does not exist in the folder.\n", filename)
+	} else {
+		fmt.Println("Error:", err)
+	}
+
 	arg := os.Args[1:]
 
 	println(len(arg))
