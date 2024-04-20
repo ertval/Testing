@@ -20,6 +20,9 @@ func main() {
 	_, err := os.Stat(filename)
 	if err == nil {
 		fmt.Printf("File '%s' exists in the folder.\n", filename)
+
+	} else if os.IsNotExist(err) {
+		fmt.Printf("File '%s' does not exist in the folder.\n", filename)
 		cmd := exec.Command("go", "build", "-o", filename, buildpath)
 		output, err := cmd.CombinedOutput()
 		if err != nil {
@@ -27,8 +30,6 @@ func main() {
 			return
 		}
 		fmt.Println(string(output))
-	} else if os.IsNotExist(err) {
-		fmt.Printf("File '%s' does not exist in the folder.\n", filename)
 	} else {
 		fmt.Println("Error:", err)
 	}
@@ -40,7 +41,7 @@ func main() {
 	if len(arg) < 1 {
 		return
 	}
-	
+
 	scanner := bufio.NewScanner(os.Stdin)
 
 	var lines []string
