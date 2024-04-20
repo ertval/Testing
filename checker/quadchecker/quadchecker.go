@@ -13,15 +13,15 @@ import (
 
 func main() {
 
-	//arg := os.Args[1:]
-
-	//println(len(arg))
+	checkForExecutables()
 
 	scanner := bufio.NewScanner(os.Stdin)
 
 	var lines []string
 
 	fmt.Println(scanner.Text())
+	fmt.Println("Received:")
+
 	for scanner.Scan() {
 		if scanner.Text() == "" {
 			break
@@ -29,39 +29,43 @@ func main() {
 
 		lines = append(lines, scanner.Text())
 
-		fmt.Println("Received:", scanner.Text())
+		//fmt.Println(scanner.Text())
 	}
 	if err := scanner.Err(); err != nil {
 		fmt.Fprintln(os.Stderr, "Error reading standard input:", err)
 	}
 
-	checkForExecutables()
-
-	println("ok")
-
-	//println(len(lines))
+	println(len(lines))
 	if len(lines) < 1 {
 		return
-	}
-	for _, s := range lines {
-		fmt.Println(s)
 	}
 
 	// quadAarray := quadchecker.QuadA(len(lines[0]), len(lines))
 	// quadCarray := quadchecker.QuadC(len(lines[0]), len(lines))
 	// quadDarray := quadchecker.QuadD(len(lines[0]), len(lines))
 	// quadEarray := quadchecker.QuadE(len(lines[0]), len(lines))
-	// for _, str := range quadBarray {
-	// 	fmt.Println(str)
-	// }
 
 	quadMatches := check(lines)
+	count := 0
 
 	for _, match := range quadMatches {
-		print(match)
-		print(" | ")
-
+		if match != "" {
+			count++
+		}
 	}
+
+	if count < 1 {
+		println("Not a quad function")
+	} else {
+		for _, match := range quadMatches {
+			print(match)
+			if match != "" {
+				print(" || ")
+			}
+		}
+	}
+
+	println()
 }
 
 // return matching quads
@@ -69,6 +73,7 @@ func check(lines []string) []string {
 
 	var quads []string
 
+	println(lines[0])
 	quads = append(quads, checkQuadA(lines))
 	quads = append(quads, checkQuadB(lines))
 	//quads = append(quads,checkQuadC(lines))
@@ -101,6 +106,7 @@ func checkQuadB(lines []string) string {
 
 func checkQuadA(lines []string) string {
 	resp := ""
+
 	quadAarray := quadchecker.QuadA(len(lines[0]), len(lines))
 
 	flag := true
