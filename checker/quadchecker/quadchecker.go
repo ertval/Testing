@@ -14,7 +14,7 @@ import (
 func main() {
 
 	filename := "quada"
-	buildpath := ""
+	buildpath := "../quada.go"
 
 	// Check if the file exists
 	_, err := os.Stat(filename)
