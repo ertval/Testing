@@ -36,7 +36,7 @@ func main() {
 
 	arg := os.Args[1:]
 
-	println(len(arg))
+	//println(len(arg))
 
 	if len(arg) < 1 {
 		return
